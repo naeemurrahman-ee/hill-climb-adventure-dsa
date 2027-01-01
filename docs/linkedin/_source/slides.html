@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hill Climb Adventure — LinkedIn Carousel</title>
+<style>
+  @font-face{
+    font-family:"Lilita One";
+    src:url("LilitaOne-Regular.ttf") format("truetype");
+    font-weight:400;font-style:normal;font-display:block;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#060b16;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:"Segoe UI Variable Display","Segoe UI",Tahoma,Geneva,Verdana,sans-serif;color:#f3f7ff;text-rendering:geometricPrecision}
+  .mono{font-family:"Cascadia Mono","Cascadia Code",Consolas,"Courier New",monospace}
+  .display{font-family:"Lilita One","Segoe UI Black","Segoe UI",sans-serif;font-weight:400;letter-spacing:.005em}
+
+  /* ---------- shared slide ---------- */
+  .slide{
+    position:relative;width:1200px;height:1200px;overflow:hidden;
+    display:flex;flex-direction:column;padding:48px 66px 46px;background:#0b1324;
+  }
+  .slide::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(720px 600px at 92% 0%, rgba(64,147,255,.24), transparent 64%),
+      radial-gradient(740px 600px at 0% 100%, rgba(255,184,54,.15), transparent 64%),
+      radial-gradient(600px 480px at 56% 48%, rgba(25,184,128,.08), transparent 70%),
+      linear-gradient(155deg,#0b1426 0%,#0e1a31 48%,#0a1222 100%);
+  }
+  .slide::after{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.024) 0 1px, transparent 1px 264px);
+  }
+  .slide > *{position:relative;z-index:1}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;height:32px;flex:0 0 auto}
+  .brand{display:flex;align-items:center;gap:12px;font-size:17.5px;font-weight:800;letter-spacing:.135em;color:#8fa5c7;white-space:nowrap}
+  .brand svg{display:block}
+  .brand b{color:#f5f8ff;font-weight:900;letter-spacing:.11em}
+  .brand .sep{color:#4c6082}
+  .pageno{font:700 19px/1 "Cascadia Mono",Consolas,monospace;color:#7086a9;letter-spacing:.04em}
+  .pageno b{color:#f5f8ff}
+
+  .head{margin-top:30px;flex:0 0 auto}
+  h2{font-family:"Lilita One","Segoe UI Black","Segoe UI",sans-serif;font-weight:400;font-size:64px;line-height:1;letter-spacing:.004em;color:#f7faff}
+  .hl{background:linear-gradient(95deg,#69b9ff 0%,#41da9a 46%,#ffd35a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin-top:12px;font-size:22.5px;line-height:1.36;color:#a9bad5;font-weight:500;max-width:1068px}
+  code{font-family:"Cascadia Mono","Cascadia Code",Consolas,monospace;font-size:.88em;color:#d6e7ff;background:rgba(90,169,255,.13);border:1px solid rgba(90,169,255,.26);padding:1px 7px;border-radius:7px;white-space:nowrap}
+
+  .pill{
+    padding:7px 14px;border-radius:999px;font-size:17.5px;font-weight:700;color:#cfdcf2;
+    background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.13);white-space:nowrap;
+  }
+
+  /* ================= SLIDE 1 — COVER ================= */
+  .cover{display:block;padding:0}
+  .cover-left{position:absolute;left:68px;top:58px;width:652px;z-index:3}
+  .kicker{
+    display:inline-flex;align-items:center;gap:11px;padding:9px 19px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.15);
+    font-size:15.5px;font-weight:750;letter-spacing:.1em;color:#cbdbf4;white-space:nowrap;
+  }
+  .kicker .kdot{width:9px;height:9px;border-radius:50%;background:#ffc43d;box-shadow:0 0 13px #ffc43d}
+  .cover h1{
+    margin-top:28px;font-family:"Lilita One","Segoe UI Black","Segoe UI",sans-serif;font-weight:400;
+    font-size:116px;line-height:.85;letter-spacing:.004em;color:#f8fbff;
+    filter:drop-shadow(0 8px 0 rgba(0,0,0,.25));
+  }
+  .cover h1 span{display:block;width:fit-content}
+  .cover h1 .grad{
+    background:linear-gradient(95deg,#ffd75c 0%,#ffb43a 48%,#ff7b45 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    padding-right:8px;padding-bottom:8px;margin-bottom:-8px;
+  }
+  .lanebar{display:flex;gap:8px;margin-top:20px}
+  .lanebar i{display:block;width:64px;height:8px;border-radius:6px}
+  .lanebar .b{background:#5aa9ff}.lanebar .g{background:#3bdb85}.lanebar .y{background:#ffd24a}.lanebar .o{background:#ff8452}
+  .tagline{margin-top:22px;font-size:29px;line-height:1.3;font-weight:600;color:#e2ebfa;letter-spacing:-.01em;max-width:620px}
+  .tagline b{color:#fff;font-weight:800}
+  .chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .chip{
+    padding:8px 16px;border-radius:999px;font-size:18px;font-weight:650;color:#cfdcf2;
+    background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.15);white-space:nowrap;
+  }
+  .chip.blue{background:rgba(90,169,255,.15);border-color:rgba(90,169,255,.45);color:#d3e6ff}
+  .chip.gold{background:rgba(255,196,61,.13);border-color:rgba(255,196,61,.42);color:#ffe4a6}
+  .chip.green{background:rgba(59,219,133,.13);border-color:rgba(59,219,133,.4);color:#c9f5dd}
+  .cover-stats{display:flex;gap:28px;margin-top:26px}
+  .cover-stat{padding-left:15px;border-left:4px solid var(--c)}
+  .cover-stat b{display:block;font-family:"Lilita One","Segoe UI Black",sans-serif;font-weight:400;font-size:43px;line-height:.95;letter-spacing:.01em;color:var(--c)}
+  .cover-stat span{display:block;margin-top:5px;font-size:15.5px;line-height:1.28;color:#9fb1cd;font-weight:650;white-space:nowrap}
+
+  .cover-visual{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .cover-visual .glow{
+    position:absolute;left:640px;top:28px;width:560px;height:620px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(64,147,255,.30), rgba(255,182,54,.11) 58%, transparent 77%);
+    filter:blur(4px);
+  }
+  .shot-frame{
+    position:absolute;border-radius:20px;padding:7px;background:linear-gradient(150deg,#3c4e6e 0%,#0d1629 55%,#1b2742 100%);
+    box-shadow:0 26px 52px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.18), inset 0 0 0 1px rgba(0,0,0,.55);
+  }
+  .shot-frame img{display:block;width:100%;height:auto;border-radius:14px}
+  .cover-visual .main{left:744px;top:106px;width:390px;transform:rotate(2.2deg);z-index:4}
+  .cover-visual .back{left:706px;top:366px;width:352px;transform:rotate(-5deg);z-index:2;filter:brightness(.9) saturate(.95)}
+  .float{
+    position:absolute;z-index:6;display:flex;align-items:center;gap:9px;white-space:nowrap;
+    padding:10px 15px;border-radius:14px;background:rgba(9,15,30,.93);
+    border:1.5px solid rgba(255,255,255,.18);box-shadow:0 14px 30px rgba(0,0,0,.5);
+    font:600 16.5px/1 "Cascadia Mono",Consolas,monospace;color:#e9f1fd;
+  }
+  .float .fd{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .fd.blue{background:#5aa9ff;box-shadow:0 0 11px #5aa9ff}
+  .fd.green{background:#3bdb85;box-shadow:0 0 11px #3bdb85}
+  .fd.gold{background:#ffd24a;box-shadow:0 0 11px #ffd24a}
+  .float.f1{left:690px;top:56px;transform:rotate(-1.6deg)}
+  .float.f2{left:666px;top:600px;transform:rotate(-1.2deg)}
+  .float.f3{left:730px;top:648px;transform:rotate(1.4deg)}
+
+  .worlds{position:absolute;left:68px;right:68px;top:876px;z-index:3}
+  .worlds-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .worlds-title{font:700 15.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.14em;color:#8ea4c5}
+  .worlds-note{font-size:16.5px;font-weight:600;color:#93a6c5}
+  .world-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .world{position:relative;border-radius:14px;overflow:hidden;border:1.5px solid rgba(255,255,255,.15);box-shadow:0 10px 22px rgba(0,0,0,.35);background:#0e172a}
+  .world img{display:block;width:100%;height:108px;object-fit:cover}
+  .world span{
+    position:absolute;left:0;right:0;bottom:0;padding:20px 9px 7px;text-align:center;
+    font-size:13.5px;font-weight:750;color:#fff;letter-spacing:.01em;
+    background:linear-gradient(180deg,transparent,rgba(5,10,20,.86) 70%);
+  }
+  .cover-foot{
+    position:absolute;left:68px;right:68px;bottom:42px;display:flex;align-items:center;gap:8px;
+    padding-top:20px;border-top:1.5px solid rgba(255,255,255,.11);z-index:3;
+  }
+  .foot-label{font:700 15.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.14em;color:#7389ab;margin-right:5px}
+  .cover-foot .pill{font-size:16.5px;padding:7px 13px}
+  .swipe{margin-left:auto;font-size:20px;font-weight:750;color:#e2ecfb;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .swipe span{color:#ffc43d;font-size:23px}
+
+  /* ================= SLIDE 2 — THE GAME ================= */
+  .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:22px}
+  .gcard{
+    border-radius:21px;padding:9px 9px 11px;
+    background:linear-gradient(160deg, rgba(255,255,255,.072), rgba(255,255,255,.032));
+    border:1.5px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .gcard img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 22px rgba(0,0,0,.32)}
+  .gcap{display:flex;gap:11px;padding:10px 7px 1px}
+  .gnum{font:700 17px/1.45 "Cascadia Mono",Consolas,monospace;flex:0 0 auto}
+  .gcap b{display:block;font-size:18px;font-weight:850;letter-spacing:.13em;color:#f5f9ff;line-height:1.25}
+  .gcap p{margin-top:3px;font-size:17px;line-height:1.32;color:#a9bad5;font-weight:500}
+  .c-blue{color:#5aa9ff}.c-green{color:#3bdb85}.c-gold{color:#ffd24a}.c-red{color:#ff877d}
+  .keybar{
+    margin-top:auto;display:flex;align-items:center;justify-content:center;gap:19px;
+    padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.042);
+    border:1.5px solid rgba(255,255,255,.09);font-size:17.5px;font-weight:600;color:#c8d6eb;white-space:nowrap;
+  }
+  .keybar .grp{display:flex;align-items:center;gap:6px}
+  kbd{
+    font:700 15.5px/1 "Cascadia Mono",Consolas,monospace;color:#fff;
+    background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);
+    border-bottom-width:3px;border-radius:7px;padding:4px 8px 3px;min-width:27px;text-align:center;
+  }
+  .keybar .div{width:1.5px;height:23px;background:rgba(255,255,255,.14)}
+  .keybar .hint{color:#91a6c7;font-size:16px;font-weight:600}
+
+  /* ================= SLIDE 3 — DATA STRUCTURES ================= */
+  .ds-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 15px;margin-top:21px}
+  .ds-card{
+    display:flex;align-items:center;gap:15px;padding:15px 17px;min-height:149px;border-radius:21px;
+    background:linear-gradient(160deg, rgba(255,255,255,.072), rgba(255,255,255,.032));
+    border:1.5px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .ds-badge{
+    flex:0 0 58px;height:58px;border-radius:17px;display:grid;place-items:center;
+    font:700 20px/1 "Cascadia Mono",Consolas,monospace;color:var(--c);
+    background:color-mix(in srgb, var(--c) 15%, transparent);
+    border:1.5px solid color-mix(in srgb, var(--c) 44%, transparent);
+  }
+  .ds-badge.sm{font-size:14.5px;letter-spacing:-.02em}
+  .ds-body{flex:1;min-width:0}
+  .ds-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .ds-name{font-family:"Lilita One","Segoe UI Black",sans-serif;font-weight:400;font-size:24.5px;letter-spacing:.012em;color:#f5f9ff;white-space:nowrap}
+  .ds-big{font:700 16.5px/1 "Cascadia Mono",Consolas,monospace;color:var(--c);white-space:nowrap}
+  .ds-card.tight .ds-name{font-size:22.5px}
+  .ds-role{margin-top:6px;font-size:16.8px;line-height:1.31;color:#a9bad5;font-weight:500}
+  .ds-note{margin-top:13px;font-size:15px;line-height:1.3;color:#7f94b6;font-weight:600;text-align:center}
+  .ds-note b{color:#c7d7ef;font-weight:700}
+
+  /* ================= SLIDE 4 — ARCHITECTURE ================= */
+  .layers{margin-top:22px;display:flex;flex-direction:column}
+  .layer{
+    display:flex;align-items:center;gap:22px;padding:18px 22px;border-radius:21px;position:relative;
+    background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    border:1.5px solid rgba(255,255,255,.09);border-left:7px solid var(--c);
+  }
+  .layer-head{flex:0 0 238px}
+  .layer-tag{font:700 13.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.11em;color:var(--c);white-space:nowrap}
+  .layer-name{margin-top:6px;font-size:23px;font-weight:780;line-height:1.12;letter-spacing:-.012em;color:#f5f9ff}
+  .layer-body{flex:1;display:flex;flex-wrap:wrap;gap:7px 8px;align-items:center}
+  .lchip{
+    padding:7px 12px;border-radius:11px;font-size:17px;font-weight:600;color:#d5e1f5;
+    background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.1);white-space:nowrap;
+  }
+  .lchip.state{background:color-mix(in srgb, var(--c) 15%, transparent);border-color:color-mix(in srgb, var(--c) 42%, transparent);color:#fff;font-weight:700}
+  .lchip .arr{color:var(--c);font-weight:800;margin:0 3px}
+  .lchip.small{font-size:16px;padding:6px 11px}
+
+  .connector{height:21px;display:flex;align-items:center;justify-content:center;gap:8px;color:#7389ab;font:600 13px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.03em}
+  .connector .down{font-size:15px;color:#8ea5c8}
+
+  .layer.ds-layer{display:block;padding:18px 22px 19px}
+  .ds-layer .layer-top{display:flex;align-items:baseline;gap:13px}
+  .ds-layer .layer-name{margin-top:0;font-size:23px}
+  .ds-layer .layer-src{font:600 15.5px/1 "Cascadia Mono",Consolas,monospace;color:#b197fc}
+  .flow-block{margin-top:12px}
+  .flow-label{display:flex;align-items:center;gap:9px;font:700 13px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.11em;color:#8ea4c5;margin-bottom:7px;white-space:nowrap}
+  .flow-label i{display:block;width:20px;height:3px;border-radius:2px;background:#b197fc;flex:0 0 auto}
+  .flow-label.green i{background:#3bdb85}
+  .flow-label em{font-style:normal;color:#6f84a6;letter-spacing:.03em}
+  .flow{display:flex;align-items:stretch;gap:0}
+  .node{
+    flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:9px 4px 10px;border-radius:15px;min-height:62px;
+    background:rgba(177,151,252,.1);border:1.5px solid rgba(177,151,252,.32);
+  }
+  .flow.green .node{background:rgba(59,219,133,.08);border-color:rgba(59,219,133,.3)}
+  .node b{font-size:15.5px;font-weight:780;color:#f5f9ff;letter-spacing:-.015em;white-space:nowrap}
+  .node span{margin-top:3px;font:500 12.8px/1.2 "Cascadia Mono",Consolas,monospace;color:#9fb0cc;white-space:nowrap}
+  .node em{font-style:normal;color:#cbb9ff}
+  .flow.green .node em{color:#8ee9b8}
+  .farrow{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .farrow small{font:600 10.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:-.01em;color:#8ea4c5;white-space:nowrap}
+  .farrow i{font-style:normal;font-size:19px;line-height:1;color:#b197fc;font-weight:700}
+  .flow.green .farrow i{color:#3bdb85}
+
+  /* ================= SLIDE 5 — BENCHMARKS ================= */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .stat{
+    padding:17px 21px 17px;border-radius:22px;min-height:184px;
+    background:linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.032));
+    border:1.5px solid rgba(255,255,255,.09);border-top:4px solid var(--c);
+  }
+  .stat-label{font:700 12.8px/1.4 "Cascadia Mono",Consolas,monospace;letter-spacing:.045em;color:#8ea4c5}
+  .stat-value{margin-top:9px;font-family:"Lilita One","Segoe UI Black",sans-serif;font-weight:400;font-size:46px;line-height:.95;letter-spacing:.008em;color:var(--c)}
+  .stat-value small{font-family:"Segoe UI",sans-serif;font-size:21px;font-weight:750;letter-spacing:0;margin-left:2px}
+  .stat-vs{margin-top:7px;font-size:17.8px;font-weight:750;color:#ffa2a0}
+  .stat-note{margin-top:4px;font-size:16.5px;line-height:1.3;color:#a9bad5;font-weight:500}
+  .stat-note b{color:#eef4ff;font-weight:750}
+  .chart-card{margin-top:15px;background:#fff;border-radius:23px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.42)}
+  .chart-card img{display:block;width:100%;height:auto;border-radius:15px}
+  .bench-note{margin-top:11px;text-align:center;font-size:14.5px;line-height:1.3;color:#8196b7;font-weight:600}
+  .bench-note b{color:#b5c6df;font-weight:700}
+
+  /* ================= SLIDE 6 — TESTING ================= */
+  .proof{display:flex;gap:20px;margin-top:24px;flex:1;min-height:0}
+  .proof-left{flex:0 0 490px;display:flex;flex-direction:column;gap:13px}
+  .proof-card{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    padding:17px 21px 18px;border-radius:22px;
+    background:linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.032));
+    border:1.5px solid rgba(255,255,255,.09);
+  }
+  .pc-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .pc-num{font-family:"Lilita One","Segoe UI Black",sans-serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:.01em;color:var(--c)}
+  .pc-num.mono{font-family:"Cascadia Mono",Consolas,monospace;font-weight:700;font-size:33px;letter-spacing:-.04em}
+  .pc-lab{font:700 13px/1.3 "Cascadia Mono",Consolas,monospace;letter-spacing:.08em;color:#8ea4c5}
+  .proof-card p{margin-top:9px;font-size:17px;line-height:1.37;color:#a9bad5;font-weight:500}
+  .proof-card p b{color:#eef4ff;font-weight:750}
+  .term{
+    flex:1;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
+    background:#070c18;border:1.5px solid rgba(255,255,255,.14);box-shadow:0 26px 54px rgba(0,0,0,.5);
+  }
+  .term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:rgba(255,255,255,.055);border-bottom:1.5px solid rgba(255,255,255,.08);flex:0 0 auto}
+  .term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-bar span{margin-left:8px;font:600 14px/1 "Cascadia Mono",Consolas,monospace;color:#7389ab;letter-spacing:.02em;white-space:nowrap}
+  .term-body{flex:1;padding:15px 18px 17px;font:500 14.6px/1.53 "Cascadia Mono","Cascadia Code",Consolas,monospace;color:#b9c8e2;white-space:pre-wrap;word-break:break-word;overflow:hidden}
+  .term-body .p{color:#3bdb85;font-weight:700}
+  .term-body .cmd{color:#f4f8ff;font-weight:700}
+  .term-body .dim{color:#6f84a5}
+  .term-body .ok{color:#3bdb85;font-weight:700}
+  .term-body .cy{color:#7cc0ff}
+  .term-body .yl{color:#ffd24a}
+  .term-body .or{color:#ffab6b}
+
+  /* ================= SLIDE 7 — TAKEAWAYS ================= */
+  .takeaways{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+  .take{
+    display:flex;gap:20px;align-items:flex-start;padding:20px 25px;border-radius:24px;
+    background:linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.032));
+    border:1.5px solid rgba(255,255,255,.09);
+  }
+  .take-num{
+    flex:0 0 58px;height:58px;border-radius:18px;display:grid;place-items:center;
+    font:700 22px/1 "Cascadia Mono",Consolas,monospace;color:var(--c);
+    background:color-mix(in srgb, var(--c) 15%, transparent);
+    border:1.5px solid color-mix(in srgb, var(--c) 42%, transparent);
+  }
+  .take h3{font-size:27.5px;font-weight:780;letter-spacing:-.014em;color:#f5f9ff;line-height:1.18}
+  .take p{margin-top:7px;font-size:19.5px;line-height:1.4;color:#a9bad5;font-weight:500}
+  .take p b{color:#eef4ff;font-weight:750}
+  .cta{
+    margin-top:18px;padding:23px 29px 25px;border-radius:26px;position:relative;overflow:hidden;
+    background:linear-gradient(120deg, rgba(90,169,255,.2), rgba(59,219,133,.15) 52%, rgba(255,210,74,.17));
+    border:1.5px solid rgba(255,255,255,.2);
+  }
+  .cta h3{font-family:"Lilita One","Segoe UI Black",sans-serif;font-weight:400;font-size:36px;letter-spacing:.012em;color:#fff;line-height:1.12}
+  .cta p{margin-top:8px;font-size:21.5px;color:#c8d7ee;font-weight:500}
+  .cta p b{color:#fff;font-weight:750}
+  .glance{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+  .glance-item{
+    display:flex;align-items:center;gap:14px;padding:15px 19px;border-radius:20px;
+    background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    border:1.5px solid rgba(255,255,255,.09);border-bottom:4px solid var(--c);
+  }
+  .glance-item b{font-family:"Lilita One","Segoe UI Black",sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--c)}
+  .glance-item span{font-size:15.5px;line-height:1.28;font-weight:650;color:#a9bad5}
+  .footrow{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:18px;border-top:1.5px solid rgba(255,255,255,.09)}
+  .footrow .credit{margin-left:auto;font:600 15.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.035em;color:#7389ab;white-space:nowrap}
+
+  /* ================= PRINT / CAROUSEL PDF ================= */
+  @page{size:1200px 1200px;margin:0}
+  @media print{
+    html,body{width:1200px;height:auto;background:#0b1324}
+    .slide{display:flex !important;break-after:page;page-break-after:always;break-inside:avoid}
+    .slide:last-child{break-after:auto;page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 01 COVER -->
+<section class="slide cover" id="s1">
+  <div class="cover-left">
+    <div class="kicker"><span class="kdot"></span>EE-203 · DATA STRUCTURES &amp; ALGORITHMS PROJECT</div>
+    <h1><span>HILL</span><span>CLIMB</span><span class="grad">ADVENTURE</span></h1>
+    <div class="lanebar"><i class="b"></i><i class="g"></i><i class="y"></i><i class="o"></i></div>
+    <p class="tagline">A 2D physics racer built in C++ — with <b>every core data structure written from scratch.</b></p>
+    <div class="chip-row">
+      <span class="chip blue">C++17</span>
+      <span class="chip gold">SFML 2.6.2</span>
+      <span class="chip green">Box2D 2.4.1</span>
+      <span class="chip">Hand-written DSA library</span>
+    </div>
+    <div class="cover-stats">
+      <div class="cover-stat" style="--c:#ffc43d"><b>7</b><span>vehicles to unlock<br>&amp; upgrade</span></div>
+      <div class="cover-stat" style="--c:#5aa9ff"><b>6</b><span>procedural worlds<br>to conquer</span></div>
+      <div class="cover-stat" style="--c:#3bdb85"><b>114</b><span>self-test checks<br>passing</span></div>
+    </div>
+  </div>
+
+  <div class="cover-visual">
+    <div class="glow"></div>
+    <div class="shot-frame back"><img src="../originals/env_moon.png" alt="Luna Basin moon level gameplay"></div>
+    <div class="shot-frame main"><img src="../originals/env_desert.png" alt="Sunscar Dunes desert level gameplay"></div>
+    <div class="float f1"><span class="fd blue"></span>Queue&lt;GameEvent&gt; → rules</div>
+    <div class="float f2"><span class="fd green"></span>SpatialHashGrid → pickups</div>
+    <div class="float f3"><span class="fd gold"></span>Graph + BFS → unlock route</div>
+  </div>
+
+  <div class="worlds">
+    <div class="worlds-head">
+      <span class="worlds-title">SIX WORLDS · ONE RUN AT A TIME</span>
+      <span class="worlds-note">Snow, forest, desert, volcano, moon — every course has its own physics, palette and hazards.</span>
+    </div>
+    <div class="world-grid">
+      <div class="world"><img src="../originals/env_countryside.png" alt="Clover Hills"><span>Clover Hills</span></div>
+      <div class="world"><img src="../originals/env_desert.png" alt="Sunscar Dunes"><span>Sunscar Dunes</span></div>
+      <div class="world"><img src="../originals/env_forest.png" alt="Whisperwoods"><span>Whisperwoods</span></div>
+      <div class="world"><img src="../originals/env_snow.png" alt="Frostpeak Pass"><span>Frostpeak Pass</span></div>
+      <div class="world"><img src="../originals/env_volcano.png" alt="Cinder Ridge"><span>Cinder Ridge</span></div>
+      <div class="world"><img src="../originals/env_moon.png" alt="Luna Basin"><span>Luna Basin</span></div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <span class="foot-label">INSIDE</span>
+    <span class="pill">Queue</span>
+    <span class="pill">Stack</span>
+    <span class="pill">Hash Map</span>
+    <span class="pill">Spatial Grid</span>
+    <span class="pill">Graph + BFS</span>
+    <span class="pill">Sorting</span>
+    <span class="swipe">Swipe <span>→</span></span>
+  </div>
+</section>
+
+<!-- ============================================================ 02 THE GAME -->
+<section class="slide" id="s2">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M1 21 L10 4 L16 13 L20 8 L27 21Z" fill="#ffc43d"/><path d="M10 4 L13.3 10.2 L11.4 11.2 L9.8 9.2 L7.9 11.2 L6.5 10.1Z" fill="#fff"/><path d="M20 8 L22.6 12.2 L20.9 13 L19.7 11.4 L18.4 13 L17.3 12Z" fill="#fff"/></svg>
+      <b>HILL CLIMB ADVENTURE</b><span class="sep">/</span> THE GAME
+    </div>
+    <div class="pageno"><b>02</b> / 07</div>
+  </div>
+  <div class="head">
+    <h2>A real, playable racer.</h2>
+    <p class="lede">Seven vehicles, six procedural worlds, rigid-body physics and a persistent profile — all running in a 1280×720 SFML window.</p>
+  </div>
+
+  <div class="game-grid">
+    <div class="gcard">
+      <img src="../originals/env_desert.png" alt="Driving through Sunscar Dunes with the Trail Jeep">
+      <div class="gcap">
+        <span class="gnum c-blue">01</span>
+        <div><b>DRIVE</b><p>Throttle, brake and lean mid-air. Box2D handles suspension, grip, wheelies and every landing.</p></div>
+      </div>
+    </div>
+    <div class="gcard">
+      <img src="../originals/auto_hills_finish.png" alt="Course Conquered summary after finishing Clover Hills">
+      <div class="gcap">
+        <span class="gnum c-gold">02</span>
+        <div><b>CONQUER</b><p>Reach the flag for a completion bonus. Crash on the driver's head or run dry and the run ends.</p></div>
+      </div>
+    </div>
+    <div class="gcard">
+      <img src="../originals/04_upgrades.png" alt="Upgrade shop with Engine, Suspension and Fuel System upgrades">
+      <div class="gcap">
+        <span class="gnum c-green">03</span>
+        <div><b>UPGRADE</b><p>Three permanent upgrade lines per vehicle, five levels each — saved separately for every ride.</p></div>
+      </div>
+    </div>
+    <div class="gcard">
+      <img src="../originals/06_courses_desert_unlockable.png" alt="Expedition Map showing progression graph and BFS shortest routes">
+      <div class="gcap">
+        <span class="gnum c-red">04</span>
+        <div><b>UNLOCK</b><p>A branching route graph decides what opens next; BFS shows the shortest route from Clover Hills.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybar">
+    <span class="grp"><kbd>D</kbd><kbd>→</kbd> gas</span>
+    <span class="grp"><kbd>A</kbd><kbd>←</kbd> brake</span>
+    <span class="div"></span>
+    <span class="grp"><kbd>P</kbd> pause</span>
+    <span class="grp"><kbd>R</kbd> restart</span>
+    <span class="grp"><kbd>F11</kbd> fullscreen</span>
+    <span class="div"></span>
+    <span class="hint">or hold the on-screen GAS / BRAKE pedals</span>
+  </div>
+</section>
+
+<!-- ============================================================ 03 DATA STRUCTURES -->
+<section class="slide" id="s3">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M1 21 L10 4 L16 13 L20 8 L27 21Z" fill="#ffc43d"/><path d="M10 4 L13.3 10.2 L11.4 11.2 L9.8 9.2 L7.9 11.2 L6.5 10.1Z" fill="#fff"/><path d="M20 8 L22.6 12.2 L20.9 13 L19.7 11.4 L18.4 13 L17.3 12Z" fill="#fff"/></svg>
+      <b>HILL CLIMB ADVENTURE</b><span class="sep">/</span> UNDER THE HOOD
+    </div>
+    <div class="pageno"><b>03</b> / 07</div>
+  </div>
+  <div class="head">
+    <h2>Ten structures. <span class="hl">One game.</span></h2>
+    <p class="lede">Every one lives in <code>include/DSA.h</code> and is wired into gameplay, UI, persistence or tests — no <code>std::map</code>, <code>std::sort</code> or <code>std::priority_queue</code> in the game logic.</p>
+  </div>
+
+  <div class="ds-grid">
+    <div class="ds-card" style="--c:#5aa9ff">
+      <div class="ds-badge">DA</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Dynamic Array</span><span class="ds-big">O(1) index</span></div>
+        <p class="ds-role">Terrain samples, particles, collectibles, leaderboard, registries</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#3bdb85">
+      <div class="ds-badge">LL</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Linked List</span><span class="ds-big">O(1) ends</span></div>
+        <p class="ds-role">Live HUD toast feed: push back, pop front, drop expired entries</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#ffd24a">
+      <div class="ds-badge">ST</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Stack</span><span class="ds-big">O(1)</span></div>
+        <p class="ds-role">Menu back-history and the per-run stunt streak history</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#ff7b7b">
+      <div class="ds-badge">QU</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Queue</span><span class="ds-big">O(1) amortized</span></div>
+        <p class="ds-role">Box2D contact events drained once per fixed step; also powers BFS</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#ff9f43">
+      <div class="ds-badge">PQ</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Priority Queue</span><span class="ds-big">O(log n)</span></div>
+        <p class="ds-role">Binary min-heap schedules game-over delay, fuel ticks and tips</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#b197fc">
+      <div class="ds-badge">HM</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Hash Map</span><span class="ds-big">O(1) avg</span></div>
+        <p class="ds-role">Vehicles, stats, unlocks, upgrades; separate chaining + rehash</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#45d9e6">
+      <div class="ds-badge sm">GRID</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Spatial Hash Grid</span><span class="ds-big">O(1) avg / cell</span></div>
+        <p class="ds-role">8 m cells narrow collectible queries to the vehicle's neighbourhood</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#ff86bd">
+      <div class="ds-badge">G</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Graph + BFS</span><span class="ds-big">O(V + E)</span></div>
+        <p class="ds-role">Branching six-world progression graph and shortest unlock routes</p>
+      </div>
+    </div>
+    <div class="ds-card tight" style="--c:#9bdc58">
+      <div class="ds-badge sm">SORT</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Merge + Insertion Sort</span><span class="ds-big">O(n log n)</span></div>
+        <p class="ds-role">Stable bottom-up merge sort ranks the leaderboard; insertion sort orders badges</p>
+      </div>
+    </div>
+    <div class="ds-card" style="--c:#ffb86b">
+      <div class="ds-badge sm">SRCH</div>
+      <div class="ds-body">
+        <div class="ds-top"><span class="ds-name">Binary + Linear Search</span><span class="ds-big">O(log n)</span></div>
+        <p class="ds-role">Binary search over terrain segments; linear scan of the route list</p>
+      </div>
+    </div>
+  </div>
+  <p class="ds-note"><b>Queue</b> between Box2D callbacks and game rules · <b>min-heap</b> for timed events · <b>spatial grid</b> for pickups · <b>BFS</b> for unlock routes</p>
+</section>
+
+<!-- ============================================================ 04 ARCHITECTURE -->
+<section class="slide" id="s4">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M1 21 L10 4 L16 13 L20 8 L27 21Z" fill="#ffc43d"/><path d="M10 4 L13.3 10.2 L11.4 11.2 L9.8 9.2 L7.9 11.2 L6.5 10.1Z" fill="#fff"/><path d="M20 8 L22.6 12.2 L20.9 13 L19.7 11.4 L18.4 13 L17.3 12Z" fill="#fff"/></svg>
+      <b>HILL CLIMB ADVENTURE</b><span class="sep">/</span> ARCHITECTURE
+    </div>
+    <div class="pageno"><b>04</b> / 07</div>
+  </div>
+  <div class="head">
+    <h2>How it all fits together.</h2>
+    <p class="lede">A 60 Hz fixed-step Box2D simulation, a screen-stack state machine, and hand-written containers sitting on the hot paths.</p>
+  </div>
+
+  <div class="layers">
+    <!-- LAYER 1 -->
+    <div class="layer" style="--c:#5aa9ff">
+      <div class="layer-head">
+        <div class="layer-tag">LAYER 1 · PRESENTATION</div>
+        <div class="layer-name">SFML 2.6.2 front end</div>
+      </div>
+      <div class="layer-body">
+        <span class="lchip">1280×720 virtual canvas, letterboxed</span>
+        <span class="lchip">60 Hz fixed physics step + interpolated render</span>
+        <span class="lchip">Procedural vehicles, terrain &amp; parallax worlds</span>
+        <span class="lchip">Synthesized WAV music + SFX</span>
+      </div>
+    </div>
+    <div class="connector"><span class="down">▼</span> input &amp; frame time</div>
+
+    <!-- LAYER 2 -->
+    <div class="layer" style="--c:#3bdb85">
+      <div class="layer-head">
+        <div class="layer-tag">LAYER 2 · GAME LOGIC</div>
+        <div class="layer-name">Physics, state &amp; scoring</div>
+      </div>
+      <div class="layer-body">
+        <span class="lchip state">Menu <span class="arr">→</span> Garage / Courses / Upgrades / Records <span class="arr">→</span> Race <span class="arr">⇄</span> Pause <span class="arr">→</span> Summary</span>
+        <span class="lchip">Throttle / brake / air-pitch · suspension by Box2D</span>
+        <span class="lchip">Coins ×10 · flips +60 → +80 · 2/m distance · +300 finish</span>
+        <span class="lchip">Head-sensor wipeout · out-of-fuel ending</span>
+      </div>
+    </div>
+    <div class="connector"><span class="down">▼</span> events, timers, save / load</div>
+
+    <!-- LAYER 3 -->
+    <div class="layer ds-layer" style="--c:#b197fc">
+      <div class="layer-top">
+        <div class="layer-tag">LAYER 3</div>
+        <div class="layer-name">Hand-written data structures</div>
+        <div class="layer-src">include/DSA.h + GameManager</div>
+      </div>
+
+      <div class="flow-block">
+        <div class="flow-label green"><i></i>GAMEPLAY FLOW · <em>EVERY 60 Hz STEP</em></div>
+        <div class="flow green">
+          <div class="node"><b>Input + Box2D</b><span>contacts · pickups</span></div>
+          <div class="farrow"><small>enqueue</small><i>→</i></div>
+          <div class="node"><b>Queue&lt;GameEvent&gt;</b><span>FIFO · drain</span></div>
+          <div class="farrow"><small>resolve</small><i>→</i></div>
+          <div class="node"><b>Rules + Grid</b><span>coins · fuel · flips</span></div>
+          <div class="farrow"><small>schedule</small><i>→</i></div>
+          <div class="node"><b>PriorityQueue</b><span>timers · warnings</span></div>
+          <div class="farrow"><small>toast</small><i>→</i></div>
+          <div class="node"><b>LinkedList</b><span>HUD toast feed</span></div>
+        </div>
+      </div>
+
+      <div class="flow-block">
+        <div class="flow-label"><i></i>PROGRESSION FLOW · <em>ON SAVE / LOAD / RUN END</em></div>
+        <div class="flow">
+          <div class="node"><b>profile.sav</b><span>plain-text profile</span></div>
+          <div class="farrow"><small>load</small><i>→</i></div>
+          <div class="node"><b>HashMap</b><span>stats · unlocks · upgrades</span></div>
+          <div class="farrow"><small>unlock</small><i>→</i></div>
+          <div class="node"><b>Graph + BFS</b><span>shortest unlock route</span></div>
+          <div class="farrow"><small>rank</small><i>→</i></div>
+          <div class="node"><b>Merge Sort</b><span>leaderboard · top 30</span></div>
+          <div class="farrow"><small>render</small><i>→</i></div>
+          <div class="node"><b>Courses / Records</b><span>UI screens</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="connector"><span class="down">▼</span> verified by</div>
+
+    <!-- LAYER 4 -->
+    <div class="layer" style="--c:#ffd24a">
+      <div class="layer-head">
+        <div class="layer-tag">LAYER 4 · PROOF</div>
+        <div class="layer-name">Self-tests, capture &amp; benchmarks</div>
+      </div>
+      <div class="layer-body">
+        <span class="lchip">114 / 114 self-test checks</span>
+        <span class="lchip">Scripted <code>--capture</code> → 43 PNGs + report</span>
+        <span class="lchip">Real-window input harness</span>
+        <span class="lchip">50,000 run records · 100,000 terrain segments benchmarked</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footrow">
+    <span class="pill">SFML 2.6.2</span>
+    <span class="pill">Box2D 2.4.1</span>
+    <span class="pill">include/DSA.h</span>
+    <span class="pill">Plain-text profile.sav</span>
+    <span class="credit">60 HZ STEP · MENU STACK · 7 VEHICLES · 6 WORLDS</span>
+  </div>
+</section>
+
+<!-- ============================================================ 05 BENCHMARKS -->
+<section class="slide" id="s5">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M1 21 L10 4 L16 13 L20 8 L27 21Z" fill="#ffc43d"/><path d="M10 4 L13.3 10.2 L11.4 11.2 L9.8 9.2 L7.9 11.2 L6.5 10.1Z" fill="#fff"/><path d="M20 8 L22.6 12.2 L20.9 13 L19.7 11.4 L18.4 13 L17.3 12Z" fill="#fff"/></svg>
+      <b>HILL CLIMB ADVENTURE</b><span class="sep">/</span> BENCHMARKS
+    </div>
+    <div class="pageno"><b>05</b> / 07</div>
+  </div>
+  <div class="head">
+    <h2>Big-O, proven with <span class="hl">numbers.</span></h2>
+    <p class="lede">Micro-benchmarks of <code>include/DSA.h</code> · median of repeated trials · Intel i5-8350U · g++ 16.2 <code>-O3</code></p>
+  </div>
+
+  <div class="stats">
+    <div class="stat" style="--c:#3bdb85">
+      <div class="stat-label">SORTING · N = 50,000 RUN RECORDS</div>
+      <div class="stat-value">5.62<small> ms</small></div>
+      <div class="stat-vs">vs 731.71 ms — Insertion Sort</div>
+      <div class="stat-note">Merge Sort is <b>≈ 130× faster</b> at 50,000 records</div>
+    </div>
+    <div class="stat" style="--c:#5aa9ff">
+      <div class="stat-label">HASH MAP · 1,000 LOOKUPS / 50,000 KEYS</div>
+      <div class="stat-value">0.1845<small> ms</small></div>
+      <div class="stat-vs">vs 135.60 ms — Linear Scan</div>
+      <div class="stat-note">HashMap is <b>≈ 735× faster</b>; chaining + rehash at 0.75</div>
+    </div>
+    <div class="stat" style="--c:#ffd24a">
+      <div class="stat-label">BINARY SEARCH · 1,000 LOOKUPS / 100,000 SEGMENTS</div>
+      <div class="stat-value">0.1221<small> ms</small></div>
+      <div class="stat-vs">vs 21.79 ms — Linear Scan</div>
+      <div class="stat-note">Binary search is <b>≈ 178× faster</b> on terrain segments</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <img src="../extras/benchmark_sort_runtime.png" alt="Log-log chart: leaderboard ranking time vs number of runs for insertion sort and merge sort">
+  </div>
+  <p class="bench-note">Same input, compiler and machine per pair · <b>spatial grid vs brute force: 4.20 ms vs 32.86 ms (7.8×)</b> · raw CSV in <b>extras/</b></p>
+</section>
+
+<!-- ============================================================ 06 TESTING -->
+<section class="slide" id="s6">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M1 21 L10 4 L16 13 L20 8 L27 21Z" fill="#ffc43d"/><path d="M10 4 L13.3 10.2 L11.4 11.2 L9.8 9.2 L7.9 11.2 L6.5 10.1Z" fill="#fff"/><path d="M20 8 L22.6 12.2 L20.9 13 L19.7 11.4 L18.4 13 L17.3 12Z" fill="#fff"/></svg>
+      <b>HILL CLIMB ADVENTURE</b><span class="sep">/</span> TESTED, NOT JUST DEMOED
+    </div>
+    <div class="pageno"><b>06</b> / 07</div>
+  </div>
+  <div class="head">
+    <h2>Tested, not just demoed.</h2>
+    <p class="lede">The repo ships its own proof: a 114-check self-test, a scripted capture pass and a report you can read line by line.</p>
+  </div>
+
+  <div class="proof">
+    <div class="proof-left">
+      <div class="proof-card" style="--c:#3bdb85">
+        <div class="pc-top"><span class="pc-num">114 / 114</span><span class="pc-lab">SELF-TEST CHECKS PASS</span></div>
+        <p>Every custom container is exercised, including <b>randomized spatial-grid queries vs brute force</b>, merge-sort ordering, BFS routes, economy rules and save/reload.</p>
+      </div>
+      <div class="proof-card" style="--c:#5aa9ff">
+        <div class="pc-top"><span class="pc-num mono">--capture</span><span class="pc-lab">SCRIPTED VERIFICATION PASS</span></div>
+        <p>One command drives menus, purchases, unlocks, autopilot runs, a crash, fuel-out, pause/restart and reload — writing <b>43 PNGs</b> plus <b>capture_report.txt</b>.</p>
+      </div>
+      <div class="proof-card" style="--c:#ffd24a">
+        <div class="pc-top"><span class="pc-num">7 / 7</span><span class="pc-lab">VEHICLES FINISH CLOVER HILLS</span></div>
+        <p>In the scripted pass, the autopilot completes the 1,100 m opening course in <b>every vehicle</b> — from Trail Jeep to Iron Tortoise and Thunder Hauler.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>hill-climb — selftest &amp; capture_report.txt (excerpt)</span></div>
+      <div class="term-body"><span class="p">&gt;</span> <span class="cmd">build\HillClimbAdventure.exe --selftest</span>
+DSA self-test: 114 / 114 checks passed
+
+<span class="p">&gt;</span> <span class="cmd">build\HillClimbAdventure.exe --capture build\capture `</span>
+<span class="cmd">    --profile build\test_profile --no-audio</span>
+<span class="dim">-- gameplay + crash run --</span>
+run_end_phase=1 distance=116.678 coins=360 flips=0
+gameover_shown=1 totalRewards=592 newBest=1
+leaderboard_entries=1 totalRuns=1
+
+<span class="dim">-- autopilot, all 7 vehicles on Clover Hills --</span>
+<span class="cy">veh_jeep</span>:    completed=1 distance=1100 rewards=6080
+<span class="cy">veh_bike</span>:    completed=1 distance=1100 rewards=6270
+<span class="cy">veh_monster</span>: completed=1 distance=1100 rewards=6240
+<span class="cy">veh_sports</span>:  completed=1 distance=1100 rewards=6060
+<span class="cy">veh_tractor</span>: completed=1 distance=1100 rewards=6220
+<span class="cy">veh_tank</span>:    completed=1 distance=1100 rewards=6160
+<span class="cy">veh_truck</span>:   completed=1 distance=1100 rewards=6240
+
+<span class="dim">-- full-course autopilot runs --</span>
+<span class="or">env_forest</span>: completed=1 distance=1250 rewards=7020
+<span class="or">env_snow</span>:   completed=1 distance=1350 rewards=7670
+
+<span class="dim">-- pause / restart regression --</span>
+restart_from_pause: bodies=4 preRestartBodies=4
+
+<span class="dim">-- reload through a fresh GameManager --</span>
+reload_runs=16 reload_envs=6 reload_lb=16
+
+<span class="ok">result: 43 PNGs + capture_report.txt, exit code 0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 TAKEAWAYS -->
+<section class="slide" id="s7">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M1 21 L10 4 L16 13 L20 8 L27 21Z" fill="#ffc43d"/><path d="M10 4 L13.3 10.2 L11.4 11.2 L9.8 9.2 L7.9 11.2 L6.5 10.1Z" fill="#fff"/><path d="M20 8 L22.6 12.2 L20.9 13 L19.7 11.4 L18.4 13 L17.3 12Z" fill="#fff"/></svg>
+      <b>HILL CLIMB ADVENTURE</b><span class="sep">/</span> TAKEAWAYS
+    </div>
+    <div class="pageno"><b>07</b> / 07</div>
+  </div>
+  <div class="head">
+    <h2>What I'm <span class="hl">taking away.</span></h2>
+    <p class="lede">Three lessons this project made real for me.</p>
+  </div>
+
+  <div class="takeaways">
+    <div class="take" style="--c:#5aa9ff">
+      <div class="take-num">01</div>
+      <div>
+        <h3>Pick the structure that fits the access pattern.</h3>
+        <p>A queue between Box2D callbacks and game rules, a heap for timed events, a spatial grid for pickups, BFS for unlock routes — <b>the Big-O follows from the choice.</b></p>
+      </div>
+    </div>
+    <div class="take" style="--c:#3bdb85">
+      <div class="take-num">02</div>
+      <div>
+        <h3>Big-O stops being abstract when you measure it.</h3>
+        <p>At 50,000 run records, Insertion Sort took <b>731.71 ms</b> and Merge Sort took <b>5.62 ms</b>. 1,000 hash lookups took <b>0.18 ms</b> versus 135.60 ms by linear scan.</p>
+      </div>
+    </div>
+    <div class="take" style="--c:#ffd24a">
+      <div class="take-num">03</div>
+      <div>
+        <h3>Tests turn a demo into a product.</h3>
+        <p><b>114 checks</b> and a <b>43-screenshot capture pass</b> caught bugs before the demo did — and made every screenshot in this post reproducible with one command.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3>What would you build to practise data structures?</h3>
+    <p>Tell me in the comments — I'd love to see other takes. <b>If this was useful, a repost helps a lot.</b></p>
+  </div>
+
+  <div class="glance">
+    <div class="glance-item" style="--c:#5aa9ff"><b>7</b><span>vehicles with their own physics &amp; upgrades</span></div>
+    <div class="glance-item" style="--c:#ffd24a"><b>6</b><span>procedural worlds to unlock</span></div>
+    <div class="glance-item" style="--c:#3bdb85"><b>114</b><span>self-test checks passing</span></div>
+    <div class="glance-item" style="--c:#b197fc"><b>43</b><span>screenshots from one scripted pass</span></div>
+  </div>
+
+  <div class="footrow">
+    <span class="pill">C++17</span>
+    <span class="pill">SFML 2.6.2</span>
+    <span class="pill">Box2D 2.4.1</span>
+    <span class="pill">Hand-written DSA</span>
+    <span class="credit">EE-203 · DSA LAB PROJECT · 3RD SEMESTER</span>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var params = new URLSearchParams(location.search);
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    if (params.has('print')) return;           // print mode: show all (PDF export)
+    var m = location.hash.match(/\d+/);
+    var idx = m ? Math.max(0, Math.min(slides.length - 1, parseInt(m[0], 10) - 1)) : 0;
+    slides.forEach(function(s, i){ if (i !== idx) s.style.display = 'none'; });
+  })();
+</script>
+</body>
+</html>

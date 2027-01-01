@@ -1,0 +1,29 @@
+screen_after_boot=0
+start_from_garage=1
+wallet_after_upgrade=780 engine_level=1
+desert_unlocked=1 wallet=530
+unlocked_envs=3 wallet=180
+run_phase_at_2_5s=0 dist=22.1449 speed_kmh=54.8488 fuel=0.962248 coins=50
+phase_change frame=316 phase=1 x=116.915 y=0.706926 angle_deg=158.922 airTime=1.38333 fuel=0.882243
+run_end_phase=1 distance=116.678 coins=360 flips=0 fuel=0.882243 sim_frames=316
+gameover_shown=1 completed=0 totalRewards=592 distanceBonus=232 newBest=1 wallet=772
+leaderboard_entries=1 totalRuns=1
+achievements: first_steps=1 first_flip=0 coin_collector=1 globe_trotter=1 fleet_owner=0 master_tuner=0 master_driver=0
+auto_jeep_hills: phase=3 completed=1 distance=1100 frames=3657 coins=3530 flips=0 flipBonus=0 completionBonus=300 fuel=0.945707 rewards=6030
+env_countryside: unlocked=1 phase=3 completed=1 distance=1100 coins=3630 flips=0 rewards=6130 fuel=0.958897 best=1100
+env_desert: unlocked=1 phase=3 completed=0 distance=1163.54 coins=3900 flips=0 rewards=6226 fuel=0.86417 best=1163
+env_forest: unlocked=1 phase=3 completed=1 distance=1250 coins=4220 flips=0 rewards=7020 fuel=0.818328 best=1250
+env_snow: unlocked=1 phase=3 completed=1 distance=1350 coins=4670 flips=0 rewards=7670 fuel=0.966867 best=1350
+env_volcano: unlocked=1 phase=3 completed=0 distance=880.669 coins=2990 flips=0 rewards=4750 fuel=0.812698 best=880
+env_moon: unlocked=1 phase=3 completed=0 distance=1073.48 coins=3270 flips=0 rewards=5416 fuel=0.79863 best=1073
+veh_jeep: owned=1 phase=3 completed=1 distance=1100 coins=3580 flips=0 fuel=0.954486 rewards=6080
+veh_bike: owned=1 phase=3 completed=1 distance=1100 coins=3770 flips=0 fuel=0.952225 rewards=6270
+veh_monster: owned=1 phase=3 completed=1 distance=1100 coins=3740 flips=0 fuel=0.793075 rewards=6240
+veh_sports: owned=1 phase=3 completed=1 distance=1100 coins=3560 flips=0 fuel=0.947227 rewards=6060
+veh_tractor: owned=1 phase=3 completed=1 distance=1100 coins=3720 flips=0 fuel=0.952134 rewards=6220
+veh_tank: owned=1 phase=3 completed=1 distance=1100 coins=3660 flips=0 fuel=0.946945 rewards=6160
+veh_truck: owned=1 phase=3 completed=1 distance=1100 coins=3740 flips=0 fuel=0.94529 rewards=6240
+fuel_out: phase_after=1 frames=11201 fuel=0 outOfFuel=1
+fuel_out_summary: completed=0 distance=2 rewards=4 shown=1
+restart_from_pause: screen=6 phase=0 paused=0 dist=2 fuel=0.99973 speed=1.76322 bodies=4 preRestartBodies=4
+reload_wallet=170438 reload_runs=16 reload_envs=6 reload_lb=16 reload_engine_lv=1

@@ -1,0 +1,9 @@
+# Build output, dependency downloads and local test artifacts
+build/
+build_*/
+dist/
+*.log
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hill Climb Adventure — benchmark chart</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1400px;height:640px;overflow:hidden;background:#ffffff}
+  body{font-family:"Segoe UI Variable Display","Segoe UI",Tahoma,sans-serif;color:#0f1b33}
+  #chart{width:1400px;height:640px;display:block}
+  text{font-family:"Segoe UI Variable Display","Segoe UI",Tahoma,sans-serif}
+  .mono{font-family:"Cascadia Mono",Consolas,monospace}
+</style>
+</head>
+<body>
+<svg id="chart" viewBox="0 0 1400 640" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const data = [
+  {n: 1000,  ins: 0.3020, mer: 0.0945},
+  {n: 5000,  ins: 8.4694, mer: 0.6258},
+  {n: 10000, ins: 34.0911, mer: 1.0052},
+  {n: 25000, ins: 182.3035, mer: 2.4767},
+  {n: 50000, ins: 731.7100, mer: 5.6248},
+];
+const W = 1400, H = 640;
+const L = 112, R = 1198, T = 152, B = 548;
+const xMin = 800, xMax = 62000, yMin = 0.05, yMax = 1500;
+const sx = n => L + (Math.log10(n) - Math.log10(xMin)) / (Math.log10(xMax) - Math.log10(xMin)) * (R - L);
+const sy = v => B - (Math.log10(v) - Math.log10(yMin)) / (Math.log10(yMax) - Math.log10(yMin)) * (B - T);
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) {
+  const e = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const svg = document.getElementById('chart');
+// Title block
+svg.appendChild(el('text', {x: L, y: 52, 'font-size': 33, 'font-weight': 800, fill: '#0f1b33'}, 'Leaderboard ranking time vs number of runs'));
+svg.appendChild(el('text', {x: L, y: 86, 'font-size': 19, 'font-weight': 500, fill: '#5b6b87'}, 'Stable bottom-up merge sort vs insertion sort · median of repeated trials · log–log scale'));
+// Legend (top right)
+function legend(x, color, label) {
+  svg.appendChild(el('line', {x1: x, y1: 62, x2: x + 34, y2: 62, stroke: color, 'stroke-width': 5, 'stroke-linecap': 'round'}));
+  svg.appendChild(el('circle', {cx: x + 17, cy: 62, r: 6.5, fill: color, stroke: '#fff', 'stroke-width': 2.5}));
+  svg.appendChild(el('text', {x: x + 44, y: 68, 'font-size': 18, 'font-weight': 700, fill: '#243554'}, label));
+}
+legend(872, '#ff6b3d', 'Insertion Sort  O(n²)');
+legend(1112, '#0eaf78', 'Merge Sort  O(n log n)');
+// Grid lines
+const yTicks = [0.1, 1, 10, 100, 1000];
+for (const t of yTicks) {
+  const y = sy(t);
+  svg.appendChild(el('line', {x1: L, y1: y, x2: R, y2: y, stroke: '#e5eaf2', 'stroke-width': 1.5}));
+  svg.appendChild(el('text', {x: L - 16, y: y + 6, 'font-size': 18, 'font-weight': 600, fill: '#6c7c96', 'text-anchor': 'end', class: 'mono'}, t >= 1 ? String(t) : String(t)));
+}
+const xTicks = [1000, 5000, 10000, 25000, 50000];
+for (const t of xTicks) {
+  const x = sx(t);
+  svg.appendChild(el('line', {x1: x, y1: T, x2: x, y2: B, stroke: '#eef2f7', 'stroke-width': 1.5}));
+  svg.appendChild(el('line', {x1: x, y1: B, x2: x, y2: B + 7, stroke: '#a9b5c8', 'stroke-width': 1.5}));
+  svg.appendChild(el('text', {x, y: B + 32, 'font-size': 18, 'font-weight': 600, fill: '#6c7c96', 'text-anchor': 'middle', class: 'mono'}, t.toLocaleString('en-US')));
+}
+svg.appendChild(el('text', {x: (L + R) / 2, y: 610, 'font-size': 19, 'font-weight': 600, fill: '#5b6b87', 'text-anchor': 'middle'}, 'Run records sorted (N)'));
+svg.appendChild(el('text', {x: 35, y: (T + B) / 2, 'font-size': 19, 'font-weight': 600, fill: '#5b6b87', 'text-anchor': 'middle', transform: `rotate(-90 35 ${(T + B) / 2})`}, 'Runtime (ms)'));
+// Axes
+svg.appendChild(el('line', {x1: L, y1: T, x2: L, y2: B, stroke: '#b8c3d4', 'stroke-width': 2}));
+svg.appendChild(el('line', {x1: L, y1: B, x2: R, y2: B, stroke: '#b8c3d4', 'stroke-width': 2}));
+// Lines
+function drawSeries(key, color) {
+  const pts = data.map(d => [sx(d.n), sy(d[key])]);
+  const dAttr = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  svg.appendChild(el('path', {d: dAttr, fill: 'none', stroke: color, 'stroke-width': 5.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
+  pts.forEach(p => {
+    svg.appendChild(el('circle', {cx: p[0], cy: p[1], r: 8, fill: '#fff', stroke: color, 'stroke-width': 5}));
+  });
+}
+drawSeries('ins', '#ff6b3d');
+drawSeries('mer', '#0eaf78');
+// End labels
+const last = data[data.length - 1];
+const yi = sy(last.ins), ym = sy(last.mer);
+svg.appendChild(el('text', {x: sx(last.n) + 18, y: yi + 7, 'font-size': 22, 'font-weight': 800, fill: '#d94f22', class: 'mono'}, '731.71 ms'));
+svg.appendChild(el('text', {x: sx(last.n) + 18, y: yi + 31, 'font-size': 16, 'font-weight': 600, fill: '#e07a58'}, 'Insertion Sort'));
+svg.appendChild(el('text', {x: sx(last.n) + 18, y: ym + 7, 'font-size': 22, 'font-weight': 800, fill: '#07885c', class: 'mono'}, '5.62 ms'));
+svg.appendChild(el('text', {x: sx(last.n) + 18, y: ym + 31, 'font-size': 16, 'font-weight': 600, fill: '#3b9f7d'}, 'Merge Sort'));
+// Speedup bracket
+const bx = 1090;
+svg.appendChild(el('line', {x1: bx, y1: yi, x2: bx, y2: ym, stroke: '#9aa9c0', 'stroke-width': 2, 'stroke-dasharray': '5 5'}));
+svg.appendChild(el('line', {x1: bx - 9, y1: yi, x2: bx + 9, y2: yi, stroke: '#9aa9c0', 'stroke-width': 2}));
+svg.appendChild(el('line', {x1: bx - 9, y1: ym, x2: bx + 9, y2: ym, stroke: '#9aa9c0', 'stroke-width': 2}));
+const midY = (yi + ym) / 2;
+const boxW = 150, boxH = 44;
+svg.appendChild(el('rect', {x: bx - boxW - 14, y: midY - boxH / 2, width: boxW, height: boxH, rx: 12, fill: '#0f1b33'}));
+svg.appendChild(el('text', {x: bx - boxW / 2 - 14, y: midY + 8, 'font-size': 22, 'font-weight': 800, fill: '#ffffff', 'text-anchor': 'middle', class: 'mono'}, '130× faster'));
+</script>
+</body>
+</html>

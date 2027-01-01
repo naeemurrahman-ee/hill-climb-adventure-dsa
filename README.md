@@ -8,6 +8,8 @@ The game ships with its own hand-written data-structure and algorithm library (`
 
 > **Setting up a clean PC or sending the game to a friend?** Follow **[`SETUP_FOR_FRIEND.md`](SETUP_FOR_FRIEND.md)** for a click-by-click guide (installs MSYS2 + VS Code build/run tasks, or use the ready-to-play zip). Prebuilt packages are in `dist/` (generated locally, not tracked): `HillClimbAdventure-source.zip` (source, no build output) and `HillClimbAdventure-playable-win64.zip` (exe + DLLs + assets, no installs needed). In this repo, the ready-to-run Windows build is also available at [`docs/linkedin/extras/playable/HillClimbAdventure-playable-win64.zip`](docs/linkedin/extras/playable/HillClimbAdventure-playable-win64.zip).
 
+> **Download the ready-to-play Windows build:** [`HillClimbAdventure-playable-win64.zip`](https://github.com/naeemurrahman-ee/hill-climb-adventure-dsa/releases/latest/download/HillClimbAdventure-playable-win64.zip) (16 MB) from the [latest release](https://github.com/naeemurrahman-ee/hill-climb-adventure-dsa/releases/latest). Unzip it and run `HillClimbAdventure.exe` — no installs needed.
+
 ---
 
 ## Features

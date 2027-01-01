@@ -15,7 +15,7 @@ Both zips contain the same game. Option B is what to follow if you want to open 
 
 ## Option A — Just play (no installs)
 
-1. Extract `HillClimbAdventure-playable-win64.zip` to a folder you can write to, e.g. `C:\Games\HillClimbAdventure`. You should see:
+1. Download `HillClimbAdventure-playable-win64.zip` from the [latest GitHub release](https://github.com/naeemurrahman-ee/hill-climb-adventure-dsa/releases/latest) (or take it from `docs/linkedin/extras/playable/` in the repo) and extract it to a folder you can write to, e.g. `C:\Games\HillClimbAdventure`. You should see:
    ```
    HillClimbAdventure.exe
    openal32.dll

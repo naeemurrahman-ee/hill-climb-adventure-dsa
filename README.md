@@ -25,7 +25,22 @@ The game ships with its own hand-written data-structure and algorithm library (`
 
 ---
 
-## Requirements
+## System requirements
+
+| Item | Requirement |
+| --- | --- |
+| Operating system | Windows 10 or 11, 64-bit (verified on Windows 11 Pro) |
+| Processor | 64-bit x64 CPU (verified on Intel Core i5-8350U @ 1.70 GHz) |
+| Memory | 4 GB RAM or more — the game itself uses about 86 MB at the main menu |
+| Graphics | OpenGL-capable GPU with current drivers (verified on Intel UHD Graphics 620; no dedicated GPU needed) |
+| Display | 1280×720 or larger; the game renders to a 1280×720 canvas and letterboxes into any resizable window (`F11` for fullscreen) |
+| Audio | Any Windows audio output device; optional — audio can be disabled with `--no-audio` and the game still runs |
+| Storage | About 35 MB for the playable build after unzipping (16 MB zip); about 90 MB for this repo including `docs/linkedin/`; allow a few hundred MB more for `build/` when compiling SFML and Box2D |
+| Runtime | None for the playable build — the executable, DLLs and assets are bundled. No internet connection is needed to play |
+
+Verified configuration: Windows 11 Pro 64-bit, Intel Core i5-8350U @ 1.70 GHz, Intel UHD Graphics 620, 1920×1080 display. On this machine `--selftest` reports 114 / 114 checks passed, `--capture` produces 43 PNGs, and the main menu uses about 86 MB of RAM. To compile the game yourself, see [Build requirements](#build-requirements) below.
+
+## Build requirements
 
 | Item | Notes |
 | --- | --- |

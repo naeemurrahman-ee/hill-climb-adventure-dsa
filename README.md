@@ -6,7 +6,7 @@ Drive seven very different machines across six hand-tuned procedural worlds. Man
 
 The game ships with its own hand-written data-structure and algorithm library (`include/DSA.h`), and those structures are genuinely used by the gameplay, UI, persistence and verification code (see [DSA usage map](#dsa-usage-map)).
 
-> **Setting up a clean PC or sending the game to a friend?** Follow **[`SETUP_FOR_FRIEND.md`](SETUP_FOR_FRIEND.md)** for a click-by-click guide (installs MSYS2 + VS Code build/run tasks, or use the ready-to-play zip). Prebuilt packages are in `dist/`: `HillClimbAdventure-source.zip` (source, no build output) and `HillClimbAdventure-playable-win64.zip` (exe + DLLs + assets, no installs needed).
+> **Setting up a clean PC or sending the game to a friend?** Follow **[`SETUP_FOR_FRIEND.md`](SETUP_FOR_FRIEND.md)** for a click-by-click guide (installs MSYS2 + VS Code build/run tasks, or use the ready-to-play zip). Prebuilt packages are in `dist/` (generated locally, not tracked): `HillClimbAdventure-source.zip` (source, no build output) and `HillClimbAdventure-playable-win64.zip` (exe + DLLs + assets, no installs needed). In this repo, the ready-to-run Windows build is also available at [`docs/linkedin/extras/playable/HillClimbAdventure-playable-win64.zip`](docs/linkedin/extras/playable/HillClimbAdventure-playable-win64.zip).
 
 ---
 
@@ -316,6 +316,12 @@ g++ -std=c++17 -O3 -I include benchmarks\benchmark.cpp -o benchmarks\benchmark.e
 - `assets/fonts/LilitaOne-Regular.ttf` is the Lilita One typeface by Juan Montoreano, licensed under the SIL Open Font License 1.1; the license text is included at `assets/fonts/OFL.txt`.
 - No trademarks, names, sounds or artwork from existing hill-climb games or any other franchise are used.
 
+## License
+
+This project (code and original assets) is released under the [MIT License](LICENSE).
+
+The bundled **Lilita One** font (`assets/fonts/LilitaOne-Regular.ttf`) is by Juan Montoreano and is licensed under the SIL Open Font License 1.1 — see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt). The benchmark chart and LinkedIn slides embed the same font; its license is also kept at `docs/linkedin/_source/LilitaOne-OFL.txt`.
+
 ---
 
 ## Project structure
@@ -325,6 +331,7 @@ g++ -std=c++17 -O3 -I include benchmarks\benchmark.cpp -o benchmarks\benchmark.e
 ├── CMakeLists.txt              # C++17, FetchContent SFML 2.6.2 + Box2D v2.4.1, static links, asset & DLL copy
 ├── README.md
 ├── SETUP_FOR_FRIEND.md         # step-by-step first-time setup on a clean PC (MSYS2 + VS Code, or just play)
+├── LICENSE                     # MIT license (code and original assets)
 ├── .gitignore                  # build/, build_*/, dist/, *.log
 ├── .vscode/                    # tasks.json, launch.json, c_cpp_properties.json, settings.json
 ├── assets/

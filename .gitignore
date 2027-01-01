@@ -4,6 +4,11 @@ build_*/
 dist/
 *.log
 
+# Compiled binaries / objects
+*.exe
+*.o
+*.obj
+
 # Editor / OS noise
 .DS_Store
 Thumbs.db
